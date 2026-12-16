@@ -21,7 +21,7 @@ main{min-height:100vh}
 .hero-cards{height:520px;position:relative}
 .se-h{color:#fff;margin-bottom:.3em}.se-p{color:#E6F8FF;max-width:30em;margin-inline:auto}
 .about{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start}
-.about .card{display:flex;justify-content:center;position:sticky;top:12vh}
+.about .card{display:flex;justify-content:center}
 .prose p{max-width:36em}
 .stack{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:2rem 0 0;padding-top:1.4rem;border-top:1px solid var(--line)}
 .stack dd{margin:0}
