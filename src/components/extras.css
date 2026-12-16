@@ -1,0 +1,19 @@
+.seg{position:relative;display:grid;grid-template-columns:repeat(5,1fr);padding:4px;border-radius:16px;background:#104E6Fee;box-shadow:0 10px 30px #0006}
+.seg a,.seg span{height:40px;display:grid;place-items:center;text-decoration:none;font-size:13px;font-weight:600}
+.seg a:focus-visible{outline:2px solid var(--warm);border-radius:12px}
+@property --l{syntax:'<percentage>';inherits:false;initial-value:0%}
+@property --r{syntax:'<percentage>';inherits:false;initial-value:80%}
+.seg-thumb{position:absolute;inset:4px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--warm);color:#0B2A3D;pointer-events:none;clip-path:inset(0 var(--r) 0 var(--l) round 12px)}
+.seg-thumb[data-dir=r]{transition:--r .25s cubic-bezier(.23,1,.32,1),--l .42s .08s cubic-bezier(.34,1.4,.64,1)}
+.seg-thumb[data-dir=l]{transition:--l .25s cubic-bezier(.23,1,.32,1),--r .42s .08s cubic-bezier(.34,1.4,.64,1)}
+.bento{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bento a{position:relative;overflow:hidden;border-radius:20px;background:#104E6F;text-decoration:none;padding:0 18px 18px}
+.bento a.wide{grid-column:span 2}
+.bento img{display:block;width:calc(100% + 36px);margin:0 -18px 14px;height:210px;object-fit:cover}
+.bento h3{margin:0 0 4px;font-size:1.15rem}.bento p{margin:0;font-size:15px;color:var(--mute)}
+.bento a::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(260px circle at var(--x,-999px) var(--y,-999px),var(--warm),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.bento i{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#E6F8FF66;animation:rip .7s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(22);opacity:0}}
+@media(max-width:860px){.bento{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.bento a{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){.seg-thumb{transition:none!important}.bento i{display:none}}
